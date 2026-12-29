@@ -34,7 +34,8 @@ from typing import Dict, Iterable, List, Optional, Tuple
 # The local scan's accepted code extensions plus the config set it reads when the guard asks
 # (QRYPTIVE_SCAN_INCLUDE_CONFIG=1). Binary certificate/key formats are left out: the guard
 # skips binary files.
-CODE_EXTENSIONS = frozenset({".py", ".pyw", ".java", ".go", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"})
+CODE_EXTENSIONS = frozenset({".py", ".pyw", ".java", ".go", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts",
+                             ".cts"})
 CONFIG_EXTENSIONS = frozenset({".tf", ".yaml", ".yml", ".conf"})
 ACCEPTED_EXTENSIONS = CODE_EXTENSIONS | CONFIG_EXTENSIONS
 _SKIPPED_SUFFIXES = (".d.ts", ".d.mts", ".d.cts", ".min.js", ".min.mjs", ".min.cjs")
@@ -68,7 +69,7 @@ _ZERO_OID_RE = re.compile(rb"^0+$")
 # The 100-character cap routes any longer base name to the neutral "file<ext>" name.
 _SAFE_BASENAME = re.compile(r"[A-Za-z0-9_][A-Za-z0-9._-]{0,99}\Z")
 
-# The base names scan_batch_core's MANIFEST pass recognises (its `_MANIFEST_NAMES`, compared
+# The base names the scanner's MANIFEST pass recognises (`MANIFEST_NAMES` of scanned_files.py, compared
 # lower-cased, plus any `*.csproj`). These are the ONLY base names the scan tree keeps: every other
 # file gets the neutral "file<ext>" name, so no reserved name (a generated companion such as
 # crypto_provider.py, a declaration file) can make the scanner skip what an agent wrote. Held in
